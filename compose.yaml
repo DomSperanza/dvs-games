@@ -9,6 +9,13 @@ services:
     # (http://dvs-server:8080) for testing without going through Cloudflare.
     ports:
       - "8080:80"
+    # "games-web" is the name the shared Cloudflare Tunnel (server-infra repo)
+    # uses to reach this site over the "edge" network.
+    networks:
+      default:
+        aliases: [games-web]
+      edge:
+        aliases: [games-web]
 
   # Cloudflare Tunnel: carries public traffic for games.dvssolutionsllc.com
   # to the web service, so no router ports need to be opened.
@@ -21,3 +28,7 @@ services:
       TUNNEL_TOKEN: ${TUNNEL_TOKEN:?Set TUNNEL_TOKEN in .env}
     depends_on:
       - web
+
+networks:
+  edge:
+    external: true
