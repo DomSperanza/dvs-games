@@ -41,15 +41,10 @@ One-time server setup (already done): `make setup-server` turns
 `~/dvs-games` on the server into a clone of this repo and installs the cron job
 that runs [scripts/server-deploy.sh](scripts/server-deploy.sh).
 
-The server runs two containers:
-
-- **web**: Caddy serving `site/`. Also reachable on the tailnet at
-  http://dvs-server:8080.
-- **tunnel**: Cloudflare Tunnel that publishes `web` as
-  games.dvssolutionsllc.com. No router ports are opened.
-
-The tunnel token lives only on the server, in `~/dvs-games/.env`
-(`TUNNEL_TOKEN=...`). It is never committed. Without it, deploys start the
-web server only.
+The server runs one container, **web**: Caddy serving `site/`. It joins the
+shared `edge` Docker network as `games-web`. The shared Cloudflare Tunnel (see
+the server-infra repo) routes games.dvssolutionsllc.com to
+`http://games-web:80`, so no router ports are open. On Tailscale it's also
+reachable at http://dvs-server:8080.
 
 `make status` shows the containers; `make logs` follows their logs.

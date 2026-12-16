@@ -40,18 +40,9 @@ short="$(git rev-parse --short "$target")"
 log "Deploying $short: $(git log -1 --format=%s "$target")"
 
 # The server never edits tracked files, so a hard reset is safe.
-# Untracked files (.env with the tunnel token) are left alone.
 git reset --hard --quiet "$target"
 
-if [ ! -f .env ]; then
-  log "No .env (tunnel token): starting web only."
-  export TUNNEL_TOKEN=unset
-  services=(web)
-else
-  services=()
-fi
-
-if docker compose up -d --build --remove-orphans "${services[@]}" >>"$LOG" 2>&1; then
+if docker compose up -d --build --remove-orphans >>"$LOG" 2>&1; then
   echo "$target" > .deployed-commit
   rm -f .failed-commit
   docker image prune -f >/dev/null 2>&1 || true

@@ -17,18 +17,6 @@ services:
       edge:
         aliases: [games-web]
 
-  # Cloudflare Tunnel: carries public traffic for games.dvssolutionsllc.com
-  # to the web service, so no router ports need to be opened.
-  # Needs TUNNEL_TOKEN in a .env file next to this one (never committed).
-  tunnel:
-    image: cloudflare/cloudflared:latest
-    restart: unless-stopped
-    command: tunnel --no-autoupdate run
-    environment:
-      TUNNEL_TOKEN: ${TUNNEL_TOKEN:?Set TUNNEL_TOKEN in .env}
-    depends_on:
-      - web
-
 networks:
   edge:
     external: true

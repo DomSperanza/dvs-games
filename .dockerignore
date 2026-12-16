@@ -1,5 +1,4 @@
 .git
-.env
 .deployed-commit
 .failed-commit
 scripts
