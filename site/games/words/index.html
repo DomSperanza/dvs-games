@@ -8,13 +8,13 @@
   <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.webmanifest">
-  <meta name="theme-color" content="#0f1220">
+  <meta name="theme-color" content="#ffd23f">
   <link rel="stylesheet" href="/styles.css">
   <style>
     :root {
       --hit: var(--accent);
       --near: var(--warn);
-      --miss: #2b3152;
+      --miss: #cfc6b0;
     }
     main { max-width: 560px; }
     .help { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: -12px 0 16px; color: var(--muted); font-size: 0.9rem; }
@@ -39,8 +39,10 @@
       gap: 10px 18px;
       margin-bottom: 18px;
       padding: 12px 14px;
+      border: 3px solid var(--ink);
       border-radius: var(--radius);
       background: var(--panel);
+      box-shadow: 4px 4px 0 var(--ink);
     }
     .setting { display: flex; align-items: center; gap: 8px; }
     .setting .name { color: var(--muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; }
@@ -48,10 +50,12 @@
     .chip {
       min-width: 34px;
       padding: 6px 8px;
+      border: 2px solid var(--ink);
       border-radius: 8px;
-      background: var(--panel-2);
+      background: var(--panel);
       color: var(--text);
-      font-weight: 700;
+      font-weight: 800;
+      box-shadow: 2px 2px 0 var(--ink);
     }
     .chip[aria-pressed="true"] { background: var(--accent); color: white; }
     label.toggle { display: flex; align-items: center; gap: 8px; cursor: pointer; }
@@ -76,14 +80,15 @@
       align-items: center;
       justify-content: center;
       aspect-ratio: 1;
-      border: 2px solid var(--panel-2);
+      border: 3px solid var(--ink);
+      background: var(--panel);
       border-radius: 10px;
       font-size: clamp(1.1rem, calc(9vw - var(--len) * 0.6vw), 1.9rem);
       font-weight: 800;
       text-transform: uppercase;
       user-select: none;
     }
-    .tile.filled { border-color: var(--muted); animation: pop 0.1s; }
+    .tile.filled { box-shadow: 3px 3px 0 var(--ink); animation: pop 0.1s; }
     @keyframes pop { 50% { transform: scale(1.08); } }
     .tile.reveal { animation: flip 0.45s ease forwards; }
     @keyframes flip {
@@ -91,9 +96,9 @@
       50% { transform: rotateX(90deg); }
       100% { transform: rotateX(0); }
     }
-    .tile.hit, .key.hit { background: var(--hit); border-color: var(--hit); color: white; }
-    .tile.near, .key.near { background: var(--near); border-color: var(--near); color: #2a1a00; }
-    .tile.miss, .key.miss { background: var(--miss); border-color: var(--miss); color: var(--muted); }
+    .tile.hit, .key.hit { background: var(--hit); color: white; }
+    .tile.near, .key.near { background: var(--near); color: var(--ink); }
+    .tile.miss, .key.miss { background: var(--miss); color: var(--muted); }
 
     #toast {
       position: fixed;
@@ -120,10 +125,12 @@
       max-width: 44px;
       height: 56px;
       padding: 0;
+      border: 2px solid var(--ink);
       border-radius: 8px;
-      background: var(--panel-2);
+      background: var(--panel);
       color: var(--text);
-      font-weight: 700;
+      font-weight: 800;
+      box-shadow: 2px 2px 0 var(--ink);
       text-transform: uppercase;
     }
     .key.wide { max-width: 68px; flex-grow: 1.5; font-size: 0.8rem; }
@@ -131,8 +138,10 @@
     #result {
       margin-top: 20px;
       padding: 18px;
+      border: 3px solid var(--ink);
       border-radius: var(--radius);
       background: var(--panel);
+      box-shadow: var(--shadow);
       text-align: center;
     }
     #result[hidden] { display: none; }
@@ -144,6 +153,7 @@
     .dist .bar {
       min-width: 24px;
       padding: 2px 8px;
+      border: 2px solid var(--ink);
       border-radius: 4px;
       background: var(--miss);
       text-align: right;
@@ -154,10 +164,10 @@
 </head>
 <body>
   <header class="site">
-    <a class="home" href="/">🎮 DVS Games</a><span class="crumb">/ Wordsmith</span>
+    <a class="home" href="/"><img src="/favicon.svg" alt="">DVS Games</a><span class="crumb">/ Wordsmith</span>
   </header>
   <main>
-    <h1>🔤 Wordsmith</h1>
+    <h1>Wordsmith</h1>
     <p class="lead">Find the hidden word. Pick how long it is and how many guesses you get.</p>
     <div class="help" aria-hidden="true">
       <span class="h-hit">Right letter, right spot</span>

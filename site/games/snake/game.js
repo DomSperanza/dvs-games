@@ -35,7 +35,7 @@ const css = getComputedStyle(document.documentElement);
 const COLORS = {
   grid: css.getPropertyValue("--panel-2").trim() || "#20253d",
   snake: css.getPropertyValue("--good").trim() || "#3ddc97",
-  head: "#b6f5da",
+  head: "#121212",
   food: css.getPropertyValue("--bad").trim() || "#ff5d73",
 };
 

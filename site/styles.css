@@ -1,114 +1,177 @@
+/* DVS Games: neo-brutalist arcade.
+ *
+ * Following common neo-brutalism guidance: thick solid black outlines
+ * (3px), hard offset shadows with zero blur that buttons "press" into, flat
+ * saturated fills with no gradients, and big heavy grotesque type. Each game
+ * owns one flat colour: Reaction = tomato, Snake = mint, Wordsmith = cobalt.
+ * Type: Archivo (SIL OFL), self-hosted. */
+
+@font-face {
+  font-family: "Archivo";
+  src: url("/fonts/archivo.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
 :root {
-  --bg: #0f1220;
-  --panel: #181c2f;
-  --panel-2: #20253d;
-  --text: #e8eaf6;
-  --muted: #9aa0bd;
-  --accent: #5b8cff;
-  --good: #3ddc97;
-  --warn: #ffb547;
-  --bad: #ff5d73;
+  --paper: #fff8e7;
+  --ink: #121212;
+  --tomato: #ff5c39;
+  --mint: #2ed47a;
+  --cobalt: #2f5bff;
+  --sun: #ffd23f;
+  --sky: #8fd3ff;
+  --shadow: 5px 5px 0 var(--ink);
+
+  /* Names the individual games use */
+  --bg: var(--paper);
+  --panel: #ffffff;
+  --panel-2: #f1e8d2;
+  --text: var(--ink);
+  --muted: #5b5548;
+  --accent: var(--cobalt);
+  --good: var(--mint);
+  --warn: var(--sun);
+  --bad: var(--tomato);
   --radius: 14px;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-family: "Archivo", system-ui, sans-serif;
+  color-scheme: light;
 }
 
 * { box-sizing: border-box; }
-
 html, body {
   margin: 0;
   min-height: 100%;
-  background: var(--bg);
-  color: var(--text);
+  background: var(--paper);
+  color: var(--ink);
 }
-
-a { color: var(--accent); }
+body {
+  font-size: 16.5px;
+  /* A faint dot grid, like graph paper. */
+  background-image: radial-gradient(rgba(18, 18, 18, 0.13) 1px, transparent 1.2px);
+  background-size: 22px 22px;
+}
+a { color: var(--ink); font-weight: 800; text-decoration-thickness: 3px; text-underline-offset: 3px; }
 
 header.site {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 16px 20px;
-  border-bottom: 1px solid var(--panel-2);
+  padding: 14px 20px;
+  border-bottom: 3px solid var(--ink);
+  background: var(--sun);
 }
-
 header.site a.home {
-  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
   text-decoration: none;
-  font-weight: 700;
-  letter-spacing: 0.02em;
+  font-weight: 900;
+  font-size: 1.25rem;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
 }
+header.site a.home img { width: 32px; height: 32px; }
+header.site .crumb { font-weight: 700; }
 
-header.site .crumb { color: var(--muted); }
+main { max-width: 960px; margin: 0 auto; padding: 28px 20px 56px; }
 
-main {
-  max-width: 960px;
-  margin: 0 auto;
-  padding: 24px 20px 48px;
+h1 {
+  margin: 0 0 8px;
+  font-size: clamp(2.4rem, 9vw, 4.2rem);
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
 }
-
-h1 { margin: 0 0 8px; font-size: 1.8rem; }
-p.lead { margin: 0 0 24px; color: var(--muted); }
+p.lead { margin: 0 0 26px; font-size: 1.12rem; font-weight: 500; max-width: 40em; }
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 22px;
 }
 
+/* Game cards: a flat colour block on top, white body, thick outline, hard shadow. */
 .card {
   display: block;
-  padding: 20px;
-  background: var(--panel);
-  border: 1px solid var(--panel-2);
+  overflow: hidden;
+  border: 3px solid var(--ink);
   border-radius: var(--radius);
-  color: var(--text);
+  background: var(--panel);
+  color: var(--ink);
   text-decoration: none;
-  transition: transform 0.12s ease, border-color 0.12s ease;
+  box-shadow: var(--shadow);
+  transition: transform 0.08s, box-shadow 0.08s;
 }
-
-.card:hover, .card:focus-visible {
-  transform: translateY(-2px);
-  border-color: var(--accent);
-  outline: none;
+.card:hover, .card:focus-visible { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--ink); outline: none; }
+.card:active { transform: translate(5px, 5px); box-shadow: 0 0 0 var(--ink); }
+.card .icon {
+  display: grid;
+  place-items: center;
+  height: 110px;
+  border-bottom: 3px solid var(--ink);
+  background: var(--card-color, var(--sun));
+  font-size: 3.2rem;
 }
-
-.card .icon { font-size: 2rem; }
-.card h2 { margin: 8px 0 4px; font-size: 1.2rem; }
-.card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+.card h2, .card p { padding: 0 18px; }
+.card h2 { margin: 16px 0 4px; font-size: 1.45rem; font-weight: 900; text-transform: uppercase; letter-spacing: -0.01em; }
+.card p { margin: 0 0 18px; color: var(--muted); font-size: 0.98rem; }
+.card.reaction { --card-color: var(--tomato); }
+.card.snake { --card-color: var(--mint); }
+.card.words { --card-color: var(--cobalt); }
+.card .letter-tiles { display: flex; gap: 6px; justify-content: center; align-items: center; }
+.card .letter-tiles span {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--ink);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 1.3rem;
+  font-weight: 900;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.card .letter-tiles span:nth-child(2) { background: var(--sun); }
+.card .letter-tiles span:nth-child(3) { background: var(--mint); }
 
 button {
   font: inherit;
-  padding: 10px 18px;
-  border: 0;
+  padding: 11px 18px;
+  border: 3px solid var(--ink);
   border-radius: 10px;
   background: var(--accent);
-  color: white;
+  color: #fff;
+  font-weight: 800;
   cursor: pointer;
+  box-shadow: 4px 4px 0 var(--ink);
+  transition: transform 0.06s, box-shadow 0.06s;
 }
+button:active:not(:disabled) { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--ink); }
+button.secondary { background: var(--panel); color: var(--ink); }
+button:disabled { opacity: 0.45; cursor: default; box-shadow: none; }
 
-button.secondary { background: var(--panel-2); color: var(--text); }
-button:disabled { opacity: 0.5; cursor: default; }
-
-.stats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin: 16px 0;
-}
-
+.stats { display: flex; flex-wrap: wrap; gap: 14px; margin: 18px 0; }
 .stat {
   flex: 1 1 120px;
   padding: 12px 16px;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
   background: var(--panel);
-  border-radius: 10px;
+  box-shadow: 4px 4px 0 var(--ink);
 }
-
-.stat .label { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; }
-.stat .value { font-size: 1.4rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.stat .label { font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+.stat .value { font-size: 1.6rem; font-weight: 900; font-variant-numeric: tabular-nums; }
 
 footer.site {
   text-align: center;
-  color: var(--muted);
-  font-size: 0.85rem;
   padding: 24px;
+  border-top: 3px solid var(--ink);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.85rem;
 }
