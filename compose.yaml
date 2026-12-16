@@ -1,0 +1,23 @@
+name: dvs-games
+
+services:
+  # Static web server for the games.
+  web:
+    build: .
+    restart: unless-stopped
+    # Also reachable directly on the home network and Tailscale
+    # (http://dvs-server:8080) for testing without going through Cloudflare.
+    ports:
+      - "8080:80"
+
+  # Cloudflare Tunnel: carries public traffic for games.dvssolutionsllc.com
+  # to the web service, so no router ports need to be opened.
+  # Needs TUNNEL_TOKEN in a .env file next to this one (never committed).
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:?Set TUNNEL_TOKEN in .env}
+    depends_on:
+      - web

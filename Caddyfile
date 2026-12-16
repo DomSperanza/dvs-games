@@ -1,0 +1,21 @@
+# Plain HTTP inside the Docker network. HTTPS is handled by Cloudflare
+# at the edge, and the tunnel carries traffic to this container.
+:80 {
+	root * /srv
+	encode zstd gzip
+	file_server
+
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		X-Frame-Options SAMEORIGIN
+		-Server
+	}
+
+	# Pages revalidate on every load so a deploy shows up right away;
+	# scripts and styles can be cached briefly.
+	@pages path / *.html */
+	header @pages Cache-Control "no-cache"
+	@assets path *.js *.css
+	header @assets Cache-Control "public, max-age=300"
+}

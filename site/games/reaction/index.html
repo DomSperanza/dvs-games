@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reaction Time · DVS Games</title>
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    #pad {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 320px;
+      padding: 24px;
+      border-radius: var(--radius);
+      background: var(--panel);
+      text-align: center;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+      transition: background-color 0.05s linear;
+    }
+    #pad .big { font-size: 2rem; font-weight: 700; }
+    #pad .small { color: rgba(255, 255, 255, 0.75); }
+    #pad.waiting { background: var(--bad); }
+    #pad.go { background: var(--good); color: #062014; }
+    #pad.go .small { color: rgba(6, 32, 20, 0.75); }
+    #pad.early { background: var(--warn); color: #2a1a00; }
+    #pad.early .small { color: rgba(42, 26, 0, 0.75); }
+    #rounds { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+    #rounds span {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--panel-2);
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body>
+  <header class="site">
+    <a class="home" href="/">🎮 DVS Games</a><span class="crumb">/ Reaction Time</span>
+  </header>
+  <main>
+    <h1>⚡ Reaction Time</h1>
+    <p class="lead">Click, tap, or press Space to start. When the box turns green, hit it as fast as you can.</p>
+
+    <div id="pad" role="button" tabindex="0" aria-live="polite">
+      <div class="big" id="pad-title">Click to start</div>
+      <div class="small" id="pad-sub">5 rounds</div>
+    </div>
+
+    <div id="rounds" aria-label="Round times"></div>
+
+    <div class="stats">
+      <div class="stat"><div class="label">Last</div><div class="value" id="last">–</div></div>
+      <div class="stat"><div class="label">Average</div><div class="value" id="avg">–</div></div>
+      <div class="stat"><div class="label">Best average</div><div class="value" id="best">–</div></div>
+    </div>
+
+    <button class="secondary" id="reset-best">Reset best</button>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>

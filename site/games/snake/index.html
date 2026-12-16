@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Snake · DVS Games</title>
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    .board-wrap {
+      position: relative;
+      width: min(100%, 480px);
+      margin: 0 auto;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1;
+      background: var(--panel);
+      border-radius: var(--radius);
+      touch-action: none;
+    }
+    #overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      border-radius: var(--radius);
+      background: rgba(15, 18, 32, 0.78);
+      text-align: center;
+    }
+    #overlay[hidden] { display: none; }
+    #overlay .big { font-size: 1.8rem; font-weight: 700; }
+    #overlay .small { color: var(--muted); }
+    .dpad {
+      display: grid;
+      grid-template-columns: repeat(3, 64px);
+      grid-template-rows: repeat(2, 56px);
+      gap: 8px;
+      justify-content: center;
+      margin: 16px auto 0;
+    }
+    .dpad button { padding: 0; font-size: 1.4rem; background: var(--panel-2); }
+    .dpad [data-dir="up"] { grid-column: 2; grid-row: 1; }
+    .dpad [data-dir="left"] { grid-column: 1; grid-row: 2; }
+    .dpad [data-dir="down"] { grid-column: 2; grid-row: 2; }
+    .dpad [data-dir="right"] { grid-column: 3; grid-row: 2; }
+    @media (hover: hover) and (pointer: fine) { .dpad { display: none; } }
+  </style>
+</head>
+<body>
+  <header class="site">
+    <a class="home" href="/">🎮 DVS Games</a><span class="crumb">/ Snake</span>
+  </header>
+  <main>
+    <h1>🐍 Snake</h1>
+    <p class="lead">Arrow keys or WASD to steer, Space to pause. On a phone, swipe on the board or use the buttons.</p>
+
+    <div class="stats">
+      <div class="stat"><div class="label">Score</div><div class="value" id="score">0</div></div>
+      <div class="stat"><div class="label">Best</div><div class="value" id="best">0</div></div>
+    </div>
+
+    <div class="board-wrap">
+      <canvas id="board" width="480" height="480" aria-label="Snake board"></canvas>
+      <div id="overlay">
+        <div class="big" id="overlay-title">Snake</div>
+        <div class="small" id="overlay-sub">Eat the dots. Don't hit the walls or yourself.</div>
+        <button id="start">Start</button>
+      </div>
+    </div>
+
+    <div class="dpad" aria-label="Direction buttons">
+      <button data-dir="up" aria-label="Up">▲</button>
+      <button data-dir="left" aria-label="Left">◀</button>
+      <button data-dir="down" aria-label="Down">▼</button>
+      <button data-dir="right" aria-label="Right">▶</button>
+    </div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
