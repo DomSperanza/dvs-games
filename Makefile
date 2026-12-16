@@ -2,6 +2,10 @@ SERVER ?= dvs-server
 REMOTE_DIR ?= dvs-games
 PORT ?= 8000
 
+# compose.yaml requires TUNNEL_TOKEN. Before the server has a .env, use a
+# placeholder so web-only commands still work (the tunnel isn't started then).
+NO_TOKEN_OK = [ -f .env ] || export TUNNEL_TOKEN=unset;
+
 .PHONY: help dev deploy status logs
 
 help:
@@ -18,14 +22,14 @@ dev:
 # Without a .env, only the web service starts; the tunnel waits for its token.
 deploy:
 	rsync -az --delete --exclude .git --exclude .env ./ $(SERVER):$(REMOTE_DIR)/
-	ssh $(SERVER) 'cd $(REMOTE_DIR) && \
+	ssh $(SERVER) 'cd $(REMOTE_DIR) && $(NO_TOKEN_OK) \
 		if [ -f .env ]; then docker compose up -d --build --remove-orphans; \
 		else echo "No .env on the server yet: starting web only (no public tunnel)."; \
-		     TUNNEL_TOKEN=unset docker compose up -d --build web; fi && \
+		     docker compose up -d --build web; fi && \
 		docker compose ps'
 
 status:
-	ssh $(SERVER) 'cd $(REMOTE_DIR) && docker compose ps'
+	ssh $(SERVER) 'cd $(REMOTE_DIR) && $(NO_TOKEN_OK) docker compose ps'
 
 logs:
-	ssh -t $(SERVER) 'cd $(REMOTE_DIR) && docker compose logs -f --tail=50'
+	ssh -t $(SERVER) 'cd $(REMOTE_DIR) && $(NO_TOKEN_OK) docker compose logs -f --tail=50'
