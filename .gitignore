@@ -1,3 +1,5 @@
 .env
+.deployed-commit
+.failed-commit
 .DS_Store
 node_modules/

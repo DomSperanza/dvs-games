@@ -1,2 +1,7 @@
 .git
 .env
+.deployed-commit
+.failed-commit
+scripts
+Makefile
+README.md
