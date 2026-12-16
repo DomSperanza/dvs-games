@@ -5,6 +5,8 @@ services:
   web:
     build: .
     restart: unless-stopped
+    # At most 1 of the server's 16 cores, so this app can't starve the others.
+    cpus: 1.0
     # Also reachable directly on the home network and Tailscale
     # (http://dvs-server:8080) for testing without going through Cloudflare.
     ports:
