@@ -16,6 +16,13 @@ services:
         aliases: [games-web]
       edge:
         aliases: [games-web]
+    # Traefik (server-infra) routes this hostname here; no Cloudflare change needed.
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=edge
+      - traefik.http.routers.games.rule=Host(`games.dvssolutionsllc.com`)
+      - traefik.http.routers.games.entrypoints=web
+      - traefik.http.services.games.loadbalancer.server.port=80
 
 networks:
   edge:
