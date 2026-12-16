@@ -10,12 +10,15 @@
 		Referrer-Policy strict-origin-when-cross-origin
 		X-Frame-Options SAMEORIGIN
 		-Server
+		# Browsers and Cloudflare must check back on every load, so a deploy
+		# shows up right away (unchanged files still come back as a quick 304).
+		Cache-Control "no-cache"
 	}
 
-	# Pages revalidate on every load so a deploy shows up right away;
-	# scripts and styles can be cached briefly.
-	@pages path / *.html */
-	header @pages Cache-Control "no-cache"
-	@assets path *.js *.css
-	header @assets Cache-Control "public, max-age=300"
+	# Never let Cloudflare or browsers keep an error page: a file that 404s
+	# just before a deploy must not stay "missing" afterwards.
+	handle_errors {
+		header Cache-Control "no-store"
+		respond "{err.status_code} {err.status_text}"
+	}
 }
